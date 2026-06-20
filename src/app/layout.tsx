@@ -1,28 +1,31 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
-const poppins = Poppins({
+const sans = Inter({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const serif = Fraunces({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Mrsham.com | Upgrade Your Brand & Business",
   description:
-    "Mrsham.com — Digital tools, physical products, courses, setup and brand services to power your brand. Instant delivery, secure checkout, real support in Pakistan.",
+    "Mrsham.com — digital tools, physical products, courses, and brand services to power your brand. Trusted by creators and clients across Pakistan.",
   keywords: [
     "Mrsham",
     "Mrsham.com",
-    "digital products Pakistan",
-    "ChatGPT subscription",
-    "Canva Pro",
-    "freebies",
-    "reseller portal",
+    "brand services",
     "digital store Pakistan",
+    "client services",
   ],
   authors: [{ name: "Mrsham" }],
   icons: {
@@ -31,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mrsham.com | Upgrade Your Brand & Business",
     description:
-      "Digital tools, physical products, courses, setup and brand services to power your brand.",
+      "Digital tools, physical products, courses, and brand services to power your brand.",
     siteName: "Mrsham.com",
     type: "website",
   },
@@ -39,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mrsham.com | Upgrade Your Brand & Business",
     description:
-      "Digital tools, physical products, courses, setup and brand services to power your brand.",
+      "Digital tools, physical products, courses, and brand services to power your brand.",
   },
 };
 
@@ -51,7 +54,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${poppins.variable} antialiased bg-background text-foreground min-h-screen`}
+        className={`${sans.variable} ${serif.variable} antialiased bg-background text-foreground min-h-screen`}
       >
         {children}
         <Toaster />

@@ -88,3 +88,38 @@ Stage Summary:
 - Website stripped down to: Hero, Marquee, Membership (The Hustlers), Resellers Portal, Testimonials, CTA, Footer
 - All AI/Discord/Code references purged from page + API catalog
 - Clean, minimal white-theme landing page — nothing added
+
+---
+Task ID: a1-a5
+Agent: Main Orchestrator
+Task: Remove Resellers Portal + The Hustlers; redesign with Anthropic.com style; add Clients section
+
+Work Log:
+- Researched anthropic.com: identified signature design = warm cream background, large serif italic headings, generous whitespace, editorial minimal style
+- Viewed uploaded screenshot (current footer) for reference
+- Updated globals.css: cream theme (#F5F1EA bg, #1A1A1A text, #DDD5C7 borders, #ECE6DB muted); added dot-grid pattern; subtle card-hover
+- Updated layout.tsx: added Fraunces (serif) + Inter (sans) font pairing via next/font
+- Rewrote page.tsx entirely:
+  * REMOVED: Resellers Portal section, The Hustlers section, reseller API call, products/stats fetch, all product/Stats/Services components
+  * ADDED: Clients section (2x2 editorial grid with 4 clients: name, role+city, project label, serif quote)
+  * ADDED: StatsBand (dark inverted band with 4 stats on black bg for contrast)
+  * KEPT (restyled): Hero (serif italic heading), Marquee (serif italic with slashes), Testimonials (serif quotes), CTA, Footer
+  * Nav reduced to: Home, Clients, Reviews, Contact
+  * Hero: large serif "Upgrade your brand & business" with italic accent, "See client work" + "Start a project" CTAs
+  * Footer: inverted dark theme (#1A1A1A bg, cream text); columns Explore/Company/Support updated to remove reseller/hustlers/blog links
+- Cleaned residual references: "resellers" -> "clients" in footer descriptions; "Blog" -> "Contact" in Company column
+- Ran lint: clean (0 errors)
+- Verified with Agent Browser + VLM:
+  * Anthropic-style design confirmed (cream bg, serif italic headings, editorial)
+  * Brand "Mrsham" visible
+  * Nav: Home, Clients, Reviews, Contact only
+  * Sections: Hero, Marquee, Clients (4 cards), StatsBand, Reviews, CTA, Footer
+  * NO mentions of: Reseller, Resellers Portal, The Hustlers, Discord, AI, ChatGPT, Cursor, Freebies, Blog
+  * Mobile responsive (390px) clean and readable
+  * No console/runtime errors
+
+Stage Summary:
+- Resellers Portal and The Hustlers fully removed
+- New Clients section added (4 editorial client cards)
+- Full Anthropic.com-inspired redesign: cream paper background, Fraunces serif italic headings, Inter sans body, generous whitespace, dark inverted stats band + footer
+- Clean, minimal, editorial landing page

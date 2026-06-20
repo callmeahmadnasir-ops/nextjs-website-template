@@ -7,6 +7,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-serif);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -43,61 +44,62 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* ===== White Theme (default) ===== */
+/* ===== Anthropic-inspired Cream Theme ===== */
 :root {
-  --radius: 0.75rem;
-  --background: #ffffff;
-  --foreground: #18181b;
-  --card: #ffffff;
-  --card-foreground: #18181b;
-  --popover: #ffffff;
-  --popover-foreground: #18181b;
-  --primary: #18181b;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --destructive: #ef4444;
-  --border: #e4e4e7;
-  --input: #f4f4f5;
-  --ring: #d4d4d8;
-  --chart-1: #18181b;
-  --chart-2: #3f3f46;
-  --chart-3: #71717a;
-  --chart-4: #a1a1aa;
-  --chart-5: #d4d4d8;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #18181b;
-  --sidebar-primary: #18181b;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f4f4f5;
-  --sidebar-accent-foreground: #18181b;
-  --sidebar-border: #e4e4e7;
-  --sidebar-ring: #d4d4d8;
+  --radius: 0.5rem;
+  /* Warm cream paper background */
+  --background: #F5F1EA;
+  --foreground: #1A1A1A;
+  --card: #FBF8F2;
+  --card-foreground: #1A1A1A;
+  --popover: #FBF8F2;
+  --popover-foreground: #1A1A1A;
+  --primary: #1A1A1A;
+  --primary-foreground: #F5F1EA;
+  --secondary: #ECE6DB;
+  --secondary-foreground: #1A1A1A;
+  --muted: #ECE6DB;
+  --muted-foreground: #6B655C;
+  --accent: #ECE6DB;
+  --accent-foreground: #1A1A1A;
+  --destructive: #B5453B;
+  --border: #DDD5C7;
+  --input: #ECE6DB;
+  --ring: #BDB5A5;
+  --chart-1: #1A1A1A;
+  --chart-2: #4A453E;
+  --chart-3: #6B655C;
+  --chart-4: #9A938A;
+  --chart-5: #C4BDB0;
+  --sidebar: #F5F1EA;
+  --sidebar-foreground: #1A1A1A;
+  --sidebar-primary: #1A1A1A;
+  --sidebar-primary-foreground: #F5F1EA;
+  --sidebar-accent: #ECE6DB;
+  --sidebar-accent-foreground: #1A1A1A;
+  --sidebar-border: #DDD5C7;
+  --sidebar-ring: #BDB5A5;
 }
 
 .dark {
-  --background: #ffffff;
-  --foreground: #18181b;
-  --card: #ffffff;
-  --card-foreground: #18181b;
-  --popover: #ffffff;
-  --popover-foreground: #18181b;
-  --primary: #18181b;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --destructive: #ef4444;
-  --border: #e4e4e7;
-  --input: #f4f4f5;
-  --ring: #d4d4d8;
+  --background: #F5F1EA;
+  --foreground: #1A1A1A;
+  --card: #FBF8F2;
+  --card-foreground: #1A1A1A;
+  --popover: #FBF8F2;
+  --popover-foreground: #1A1A1A;
+  --primary: #1A1A1A;
+  --primary-foreground: #F5F1EA;
+  --secondary: #ECE6DB;
+  --secondary-foreground: #1A1A1A;
+  --muted: #ECE6DB;
+  --muted-foreground: #6B655C;
+  --accent: #ECE6DB;
+  --accent-foreground: #1A1A1A;
+  --destructive: #B5453B;
+  --border: #DDD5C7;
+  --input: #ECE6DB;
+  --ring: #BDB5A5;
 }
 
 @layer base {
@@ -105,13 +107,17 @@
     @apply border-border outline-ring/50;
   }
   html {
-    background: #ffffff;
-    color: #18181b;
+    background: #F5F1EA;
+    color: #1A1A1A;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground;
-    background: #ffffff;
-    color: #18181b;
+    background: #F5F1EA;
+    color: #1A1A1A;
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
@@ -121,14 +127,14 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #ffffff;
+  background: #F5F1EA;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
+  background: #C4BDB0;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1aa;
+  background: #9A938A;
 }
 
 /* ===== Animations ===== */
@@ -137,76 +143,33 @@
   100% { transform: translateX(-50%); }
 }
 .animate-marquee {
-  animation: marquee 30s linear infinite;
+  animation: marquee 40s linear infinite;
 }
 
-@keyframes floatBubble {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-.animate-float-bubble {
-  animation: floatBubble 6s ease-in-out infinite;
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.7; }
-}
-.animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes gridFade {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 0.8; }
-}
-
-/* ===== Hero grid background (white theme) ===== */
-.hero-grid {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 84% 74% at 50% 42%, #000 11%, transparent 79%);
-  mask-image: radial-gradient(ellipse 84% 74% at 50% 42%, #000 11%, transparent 79%);
-}
-
-/* ===== Gradient text ===== */
-.gradient-text {
-  background: linear-gradient(135deg, #18181b 0%, #71717a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ===== Glow ===== */
-.glow-dark {
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.06);
-}
-
-/* ===== Card hover ===== */
-.card-hover {
-  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-}
-.card-hover:hover {
-  transform: translateY(-4px);
-  border-color: #d4d4d8;
-  background: #fafafa;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
-}
-
-/* ===== Smooth scroll ===== */
-html {
-  scroll-behavior: smooth;
+/* ===== Subtle dotted grid (Anthropic-like) ===== */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(26, 26, 26, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 80%);
 }
 
 /* ===== Selection ===== */
 ::selection {
-  background: #18181b;
-  color: #ffffff;
+  background: #1A1A1A;
+  color: #F5F1EA;
+}
+
+/* ===== Card hover (subtle) ===== */
+.card-hover {
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+.card-hover:hover {
+  border-color: #1A1A1A;
+  background: #FBF8F2;
 }
