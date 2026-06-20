@@ -123,3 +123,48 @@ Stage Summary:
 - New Clients section added (4 editorial client cards)
 - Full Anthropic.com-inspired redesign: cream paper background, Fraunces serif italic headings, Inter sans body, generous whitespace, dark inverted stats band + footer
 - Clean, minimal, editorial landing page
+
+---
+Task ID: t1-t7
+Agent: Main Orchestrator
+Task: Convert to tool-selling website + generate logo + add dark/light theme toggle
+
+Work Log:
+- Generated logo via image-generation skill: /public/mrsham-logo.png (minimalist M monogram, black on cream, 1024x1024)
+- Generated hero banner: /public/hero-banner.png (abstract tools marketplace, cream palette, 1344x768)
+- Set up next-themes:
+  * Created src/components/theme-provider.tsx (client wrapper)
+  * Updated layout.tsx: wrapped children in ThemeProvider with attribute="class", defaultTheme="light", enableSystem=false
+  * Updated metadata: title "Mrsham.com | Buy Digital Tools, Subscriptions & Software", icon = mrsham-logo.png, OG image = hero-banner.png
+- Updated Prisma seed (prisma/seed.ts): 12 sellable digital tools (Canva Pro, CapCut, Nord VPN, Netflix, Spotify, YouTube Premium, Adobe Express, Surfshark VPN, Notion Plus, Grammarly, Microsoft 365, Prime Video). NO AI/code/discord tools. Tags: BESTSELLER/POPULAR/TRENDING/SALE. Re-seeded (12 tools, 4 testimonials)
+- Updated /api/products route to return tools only (category 'tool')
+- Updated globals.css: both :root (cream light) and .dark (near-black) theme variables using semantic tokens (bg-background, text-foreground, bg-primary, etc.) so all components auto-adapt
+- Rebuilt page.tsx as full tool-selling website:
+  * Header: logo (img), nav (Home/Tools/Reviews/Contact), theme toggle (Sun/Moon), currency switch, Buy now CTA, mobile menu
+  * Hero: serif "Premium tools, instant delivery." + search CTAs + trust pills
+  * Marquee: 12 tool names scrolling
+  * Tools section: heading + SEARCH input (real-time filter) + filter chips (All/Bestseller/Popular/Trending/Sale) + grid of ToolCards with icon, name, badge, rating stars, price (converts PKR<->USD), Buy now (WhatsApp deeplink with tool name + price)
+  * Features: 4 cards (Instant delivery, Genuine & secure, Real human support, Best prices)
+  * StatsBand: inverted primary band (4 stats)
+  * Testimonials: carousel
+  * CTA: email subscribe
+  * Footer: inverted primary bg, tools/company/support columns, currency, social
+- All colors use semantic tokens (bg-background, text-foreground, bg-primary, border-border, text-muted-foreground) so theme toggle works site-wide instantly
+- Ran lint: clean (0 errors, 0 warnings) after fixing set-state-in-effect and removing unused eslint-disable directives
+- Verified with Agent Browser + VLM:
+  * Light theme: cream bg, serif hero "Premium tools, instant delivery", logo visible, nav correct
+  * Dark mode toggle works: switches to dark bg + light text
+  * 12 tools render in grid with prices, ratings, Buy now buttons
+  * Search filter works: typing "vpn" shows only Nord VPN + Surfshark VPN (2 results)
+  * Tag filter works: clicking "Sale" shows only Nord VPN + Surfshark VPN
+  * Currency switch works (PKR/USD)
+  * Mobile responsive (390px): clean stacked layout, hamburger menu
+  * No console/runtime errors; all API routes return 200
+
+Stage Summary:
+- Website is now a tool-selling e-commerce site (buy Canva Pro, CapCut, Nord VPN, etc.)
+- Custom AI-generated M monogram logo installed in header + footer
+- Full dark/light theme toggle using next-themes with semantic CSS variables
+- Anthropic-inspired editorial design preserved (serif headings, generous whitespace) in BOTH themes
+- Real-time search + tag filters on tools grid
+- 12 seeded tools, instant WhatsApp ordering flow

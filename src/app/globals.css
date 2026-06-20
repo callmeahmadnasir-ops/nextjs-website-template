@@ -44,10 +44,9 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* ===== Anthropic-inspired Cream Theme ===== */
+/* ===== LIGHT (Cream) Theme — default ===== */
 :root {
   --radius: 0.5rem;
-  /* Warm cream paper background */
   --background: #F5F1EA;
   --foreground: #1A1A1A;
   --card: #FBF8F2;
@@ -81,25 +80,39 @@
   --sidebar-ring: #BDB5A5;
 }
 
+/* ===== DARK Theme ===== */
 .dark {
-  --background: #F5F1EA;
-  --foreground: #1A1A1A;
-  --card: #FBF8F2;
-  --card-foreground: #1A1A1A;
-  --popover: #FBF8F2;
-  --popover-foreground: #1A1A1A;
-  --primary: #1A1A1A;
-  --primary-foreground: #F5F1EA;
-  --secondary: #ECE6DB;
-  --secondary-foreground: #1A1A1A;
-  --muted: #ECE6DB;
-  --muted-foreground: #6B655C;
-  --accent: #ECE6DB;
-  --accent-foreground: #1A1A1A;
-  --destructive: #B5453B;
-  --border: #DDD5C7;
-  --input: #ECE6DB;
-  --ring: #BDB5A5;
+  --background: #0E0E0E;
+  --foreground: #F5F1EA;
+  --card: #161616;
+  --card-foreground: #F5F1EA;
+  --popover: #161616;
+  --popover-foreground: #F5F1EA;
+  --primary: #F5F1EA;
+  --primary-foreground: #0E0E0E;
+  --secondary: #1E1E1E;
+  --secondary-foreground: #F5F1EA;
+  --muted: #1E1E1E;
+  --muted-foreground: #9A938A;
+  --accent: #1E1E1E;
+  --accent-foreground: #F5F1EA;
+  --destructive: #E5736B;
+  --border: #2A2A2A;
+  --input: #1E1E1E;
+  --ring: #4A453E;
+  --chart-1: #F5F1EA;
+  --chart-2: #C4BDB0;
+  --chart-3: #9A938A;
+  --chart-4: #6B655C;
+  --chart-5: #4A453E;
+  --sidebar: #0E0E0E;
+  --sidebar-foreground: #F5F1EA;
+  --sidebar-primary: #F5F1EA;
+  --sidebar-primary-foreground: #0E0E0E;
+  --sidebar-accent: #1E1E1E;
+  --sidebar-accent-foreground: #F5F1EA;
+  --sidebar-border: #2A2A2A;
+  --sidebar-ring: #4A453E;
 }
 
 @layer base {
@@ -107,14 +120,10 @@
     @apply border-border outline-ring/50;
   }
   html {
-    background: #F5F1EA;
-    color: #1A1A1A;
     scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground;
-    background: #F5F1EA;
-    color: #1A1A1A;
     font-feature-settings: "ss01", "cv01";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -127,14 +136,14 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F1EA;
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #C4BDB0;
+  background: var(--chart-4);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9A938A;
+  background: var(--chart-3);
 }
 
 /* ===== Animations ===== */
@@ -146,14 +155,9 @@
   animation: marquee 40s linear infinite;
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ===== Subtle dotted grid (Anthropic-like) ===== */
+/* ===== Subtle dotted grid ===== */
 .dot-grid {
-  background-image: radial-gradient(circle, rgba(26, 26, 26, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 10%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 80%);
   mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 80%);
@@ -161,8 +165,8 @@
 
 /* ===== Selection ===== */
 ::selection {
-  background: #1A1A1A;
-  color: #F5F1EA;
+  background: var(--foreground);
+  color: var(--background);
 }
 
 /* ===== Card hover (subtle) ===== */
@@ -170,6 +174,7 @@
   transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
 }
 .card-hover:hover {
-  border-color: #1A1A1A;
-  background: #FBF8F2;
+  border-color: var(--foreground);
+  background: var(--card);
+  transform: translateY(-2px);
 }

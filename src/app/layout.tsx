@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const sans = Inter({
   variable: "--font-geist-sans",
@@ -17,32 +18,37 @@ const serif = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Mrsham.com | Upgrade Your Brand & Business",
+  title: "Mrsham.com | Buy Digital Tools, Subscriptions & Software",
   description:
-    "Mrsham.com — digital tools, physical products, courses, and brand services to power your brand. Trusted by creators and clients across Pakistan.",
+    "Mrsham.com — buy premium digital tools, software subscriptions, and design assets with instant delivery. Canva Pro, CapCut, Nord VPN and more. Secure checkout across Pakistan.",
   keywords: [
     "Mrsham",
     "Mrsham.com",
-    "brand services",
-    "digital store Pakistan",
-    "client services",
+    "buy digital tools",
+    "Canva Pro",
+    "CapCut Pro",
+    "Nord VPN",
+    "software subscriptions Pakistan",
+    "buy tools online",
   ],
   authors: [{ name: "Mrsham" }],
   icons: {
-    icon: "/logo.svg",
+    icon: "/mrsham-logo.png",
   },
   openGraph: {
-    title: "Mrsham.com | Upgrade Your Brand & Business",
+    title: "Mrsham.com | Buy Digital Tools & Subscriptions",
     description:
-      "Digital tools, physical products, courses, and brand services to power your brand.",
+      "Premium digital tools, software subscriptions, and design assets with instant delivery.",
+    images: ["/hero-banner.png"],
     siteName: "Mrsham.com",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mrsham.com | Upgrade Your Brand & Business",
+    title: "Mrsham.com | Buy Digital Tools & Subscriptions",
     description:
-      "Digital tools, physical products, courses, and brand services to power your brand.",
+      "Premium digital tools, software subscriptions, and design assets with instant delivery.",
+    images: ["/hero-banner.png"],
   },
 };
 
@@ -56,8 +62,15 @@ export default function RootLayout({
       <body
         className={`${sans.variable} ${serif.variable} antialiased bg-background text-foreground min-h-screen`}
       >
-        {children}
-        <Toaster />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          {children}
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );
