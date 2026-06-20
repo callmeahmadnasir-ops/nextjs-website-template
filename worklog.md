@@ -188,3 +188,24 @@ Work Log:
 Stage Summary:
 - All AI-style icons (Sparkles) fully removed from code
 - Every tool uses a relevant functional icon matching its purpose
+
+---
+Task ID: c2
+Agent: Main Orchestrator
+Task: Update contact email and phone number
+
+Work Log:
+- Updated WHATSAPP constant: '923315280821' -> '923470190568'
+- Added EMAIL = 'Contact@mrsham.com' and PHONE_DISPLAY = '+92 347 0190568' constants
+- Updated footer: phone number display now uses PHONE_DISPLAY; added new mailto link for EMAIL below phone
+- Verified all WhatsApp deeplinks now point to wa.me/923470190568
+- Ran lint: clean
+- Verified with Agent Browser:
+  * Footer shows phone "+92 347 0190568" and email "Contact@mrsham.com" (VLM confirmed)
+  * "Order on WhatsApp" link href = https://wa.me/923470190568?text=...
+  * Email link href = mailto:Contact@mrsham.com
+
+Stage Summary:
+- Contact info fully updated across the site
+- All WhatsApp order buttons now route to new number +92 347 0190568
+- Email Contact@mrsham.com added to footer with mailto link

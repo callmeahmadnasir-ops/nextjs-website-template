@@ -66,7 +66,9 @@ type Testimonial = {
 }
 
 // ---------- WhatsApp number ----------
-const WHATSAPP = '923315280821'
+const WHATSAPP = '923470190568'
+const EMAIL = 'Contact@mrsham.com'
+const PHONE_DISPLAY = '+92 347 0190568'
 const waLink = (text: string) =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
 
@@ -955,7 +957,13 @@ function Footer({
               rel="noopener noreferrer"
               className="mt-5 inline-flex items-center gap-1.5 text-sm opacity-70 hover:opacity-100 transition-opacity"
             >
-              +92 331 5280821
+              {PHONE_DISPLAY}
+            </a>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="mt-2 inline-flex items-center gap-1.5 text-sm opacity-70 hover:opacity-100 transition-opacity"
+            >
+              {EMAIL}
             </a>
           </div>
 
