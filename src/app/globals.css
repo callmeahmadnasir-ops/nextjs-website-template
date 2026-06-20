@@ -43,61 +43,61 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* ===== Black Theme (default) ===== */
+/* ===== White Theme (default) ===== */
 :root {
   --radius: 0.75rem;
-  --background: #000000;
-  --foreground: #fafafa;
-  --card: #0a0a0a;
-  --card-foreground: #fafafa;
-  --popover: #0a0a0a;
-  --popover-foreground: #fafafa;
-  --primary: #ffffff;
-  --primary-foreground: #000000;
-  --secondary: #141414;
-  --secondary-foreground: #fafafa;
-  --muted: #141414;
-  --muted-foreground: #a1a1aa;
-  --accent: #1a1a1a;
-  --accent-foreground: #fafafa;
+  --background: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
   --destructive: #ef4444;
-  --border: #1f1f1f;
-  --input: #1a1a1a;
-  --ring: #3f3f46;
-  --chart-1: #fafafa;
-  --chart-2: #d4d4d8;
-  --chart-3: #a1a1aa;
-  --chart-4: #71717a;
-  --chart-5: #52525b;
-  --sidebar: #0a0a0a;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: #ffffff;
-  --sidebar-primary-foreground: #000000;
-  --sidebar-accent: #141414;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: #1f1f1f;
-  --sidebar-ring: #3f3f46;
+  --border: #e4e4e7;
+  --input: #f4f4f5;
+  --ring: #d4d4d8;
+  --chart-1: #18181b;
+  --chart-2: #3f3f46;
+  --chart-3: #71717a;
+  --chart-4: #a1a1aa;
+  --chart-5: #d4d4d8;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #18181b;
+  --sidebar-primary: #18181b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f4f5;
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #d4d4d8;
 }
 
 .dark {
-  --background: #000000;
-  --foreground: #fafafa;
-  --card: #0a0a0a;
-  --card-foreground: #fafafa;
-  --popover: #0a0a0a;
-  --popover-foreground: #fafafa;
-  --primary: #ffffff;
-  --primary-foreground: #000000;
-  --secondary: #141414;
-  --secondary-foreground: #fafafa;
-  --muted: #141414;
-  --muted-foreground: #a1a1aa;
-  --accent: #1a1a1a;
-  --accent-foreground: #fafafa;
+  --background: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
   --destructive: #ef4444;
-  --border: #1f1f1f;
-  --input: #1a1a1a;
-  --ring: #3f3f46;
+  --border: #e4e4e7;
+  --input: #f4f4f5;
+  --ring: #d4d4d8;
 }
 
 @layer base {
@@ -105,13 +105,13 @@
     @apply border-border outline-ring/50;
   }
   html {
-    background: #000;
-    color: #fafafa;
+    background: #ffffff;
+    color: #18181b;
   }
   body {
     @apply bg-background text-foreground;
-    background: #000;
-    color: #fafafa;
+    background: #ffffff;
+    color: #18181b;
   }
 }
 
@@ -121,14 +121,14 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #000;
+  background: #ffffff;
 }
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: #d4d4d8;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #a1a1aa;
 }
 
 /* ===== Animations ===== */
@@ -166,11 +166,11 @@
   50% { opacity: 0.8; }
 }
 
-/* ===== Hero grid background ===== */
+/* ===== Hero grid background (white theme) ===== */
 .hero-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 84% 74% at 50% 42%, #000 11%, transparent 79%);
   mask-image: radial-gradient(ellipse 84% 74% at 50% 42%, #000 11%, transparent 79%);
@@ -178,25 +178,26 @@
 
 /* ===== Gradient text ===== */
 .gradient-text {
-  background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+  background: linear-gradient(135deg, #18181b 0%, #71717a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* ===== Glow ===== */
-.glow-white {
-  box-shadow: 0 0 60px rgba(255, 255, 255, 0.08);
+.glow-dark {
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.06);
 }
 
 /* ===== Card hover ===== */
 .card-hover {
-  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 .card-hover:hover {
   transform: translateY(-4px);
-  border-color: #3f3f46;
-  background: #111;
+  border-color: #d4d4d8;
+  background: #fafafa;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
 }
 
 /* ===== Smooth scroll ===== */
@@ -206,6 +207,6 @@ html {
 
 /* ===== Selection ===== */
 ::selection {
-  background: #ffffff;
-  color: #000000;
+  background: #18181b;
+  color: #ffffff;
 }

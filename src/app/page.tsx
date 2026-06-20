@@ -137,7 +137,6 @@ const waLink = (text: string) =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
 
 export default function Home() {
-  const { toast } = useToast()
   const [currency, setCurrency] = useState<Currency>('PKR')
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -191,7 +190,7 @@ export default function Home() {
   ]
 
   return (
-    <div className="min-h-screen flex flex-col bg-black text-white">
+    <div className="min-h-screen flex flex-col bg-white text-zinc-900">
       {/* ===== Top bar ===== */}
       <TopBar />
 
@@ -261,9 +260,9 @@ export default function Home() {
 // ===================== TOP BAR =====================
 function TopBar() {
   return (
-    <div className="hidden md:block border-b border-zinc-900 bg-black">
+    <div className="hidden md:block border-b border-zinc-200 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-9 items-center justify-between text-xs text-zinc-400">
+        <div className="flex h-9 items-center justify-between text-xs text-zinc-500">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -279,7 +278,7 @@ function TopBar() {
               href={waLink('Hello Mrsham, I have a question.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 hover:text-zinc-900 transition-colors"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               WhatsApp +92 331 5280821
@@ -311,19 +310,19 @@ function Header({
     <header
       className={`sticky top-0 z-50 border-b transition-all duration-300 ${
         scrolled
-          ? 'border-zinc-800 bg-black/80 backdrop-blur-xl'
-          : 'border-transparent bg-black'
+          ? 'border-zinc-200 bg-white/80 backdrop-blur-xl'
+          : 'border-transparent bg-white'
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <a href="#home" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-black font-extrabold">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 text-white font-extrabold">
               M
             </div>
-            <span className="text-lg font-extrabold tracking-tight">
-              Mrsham<span className="text-zinc-500">.com</span>
+            <span className="text-lg font-extrabold tracking-tight text-zinc-900">
+              Mrsham<span className="text-zinc-400">.com</span>
             </span>
           </a>
 
@@ -333,7 +332,7 @@ function Header({
               <a
                 key={item.label}
                 href={item.href}
-                className="px-3 py-2 text-sm font-medium text-zinc-400 hover:text-white transition-colors rounded-md hover:bg-zinc-900"
+                className="px-3 py-2 text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-colors rounded-md hover:bg-zinc-100"
               >
                 {item.label}
               </a>
@@ -343,13 +342,13 @@ function Header({
           {/* Right actions */}
           <div className="flex items-center gap-2">
             {/* Currency switch */}
-            <div className="hidden sm:flex items-center rounded-md border border-zinc-800 p-0.5 text-xs">
+            <div className="hidden sm:flex items-center rounded-md border border-zinc-200 p-0.5 text-xs">
               <button
                 onClick={() => setCurrency('PKR')}
                 className={`px-2.5 py-1 rounded ${
                   currency === 'PKR'
-                    ? 'bg-white text-black font-semibold'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-zinc-900 text-white font-semibold'
+                    : 'text-zinc-500 hover:text-zinc-900'
                 }`}
               >
                 Rs PKR
@@ -358,8 +357,8 @@ function Header({
                 onClick={() => setCurrency('USD')}
                 className={`px-2.5 py-1 rounded ${
                   currency === 'USD'
-                    ? 'bg-white text-black font-semibold'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-zinc-900 text-white font-semibold'
+                    : 'text-zinc-500 hover:text-zinc-900'
                 }`}
               >
                 $ USD
@@ -369,7 +368,7 @@ function Header({
             <Button
               asChild
               size="sm"
-              className="hidden sm:inline-flex bg-white text-black hover:bg-zinc-200"
+              className="hidden sm:inline-flex bg-zinc-900 text-white hover:bg-zinc-800"
             >
               <a
                 href={waLink('Hello Mrsham, I want to place an order.')}
@@ -384,7 +383,7 @@ function Header({
             {/* Mobile menu button */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 text-zinc-400 hover:text-white"
+              className="lg:hidden p-2 text-zinc-600 hover:text-zinc-900"
               aria-label="Toggle menu"
             >
               {mobileOpen ? (
@@ -404,7 +403,7 @@ function Header({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="lg:hidden overflow-hidden border-t border-zinc-900 bg-black"
+            className="lg:hidden overflow-hidden border-t border-zinc-200 bg-white"
           >
             <div className="px-4 py-4 space-y-1">
               {navItems.map((item) => (
@@ -412,18 +411,18 @@ function Header({
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900 rounded-md"
+                  className="block px-3 py-2.5 text-sm font-medium text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100 rounded-md"
                 >
                   {item.label}
                 </a>
               ))}
-              <div className="flex items-center gap-2 pt-3 border-t border-zinc-900 mt-3">
+              <div className="flex items-center gap-2 pt-3 border-t border-zinc-200 mt-3">
                 <button
                   onClick={() => setCurrency('PKR')}
                   className={`flex-1 px-3 py-2 rounded text-sm ${
                     currency === 'PKR'
-                      ? 'bg-white text-black font-semibold'
-                      : 'bg-zinc-900 text-zinc-300'
+                      ? 'bg-zinc-900 text-white font-semibold'
+                      : 'bg-zinc-100 text-zinc-700'
                   }`}
                 >
                   Rs PKR
@@ -432,8 +431,8 @@ function Header({
                   onClick={() => setCurrency('USD')}
                   className={`flex-1 px-3 py-2 rounded text-sm ${
                     currency === 'USD'
-                      ? 'bg-white text-black font-semibold'
-                      : 'bg-zinc-900 text-zinc-300'
+                      ? 'bg-zinc-900 text-white font-semibold'
+                      : 'bg-zinc-100 text-zinc-700'
                   }`}
                 >
                   $ USD
@@ -453,13 +452,13 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-black"
+      className="relative overflow-hidden bg-white"
     >
       {/* Grid background */}
       <div className="absolute inset-0 hero-grid" />
       {/* Glow */}
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] rounded-full bg-white/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-white/[0.03] blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] rounded-full bg-zinc-900/5 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-zinc-900/[0.03] blur-[100px] pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
         <div className="flex flex-col items-center text-center">
@@ -467,7 +466,7 @@ function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-4 py-1.5 text-xs text-zinc-400 mb-6"
+            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-4 py-1.5 text-xs text-zinc-500 mb-6"
           >
             <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             Trusted by creators & resellers in Pakistan
@@ -479,7 +478,7 @@ function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05]"
           >
-            <span className="block text-white">Upgrade Your</span>
+            <span className="block text-zinc-900">Upgrade Your</span>
             <span className="block gradient-text">Brand &amp; Business</span>
           </motion.h1>
 
@@ -487,7 +486,7 @@ function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-6 max-w-2xl text-base sm:text-lg text-zinc-400"
+            className="mt-6 max-w-2xl text-base sm:text-lg text-zinc-500"
           >
             Digital tools, physical products, courses, setup and brand
             services to power your brand — all in one place at Mrsham.com.
@@ -500,17 +499,17 @@ function Hero() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="mt-8 w-full max-w-xl"
           >
-            <div className="flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-950 p-1.5 focus-within:border-zinc-600 transition-colors">
-              <Search className="h-5 w-5 text-zinc-500 ml-2" />
+            <div className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-white p-1.5 focus-within:border-zinc-400 transition-colors shadow-sm">
+              <Search className="h-5 w-5 text-zinc-400 ml-2" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search our website..."
-                className="flex-1 bg-transparent text-sm text-white placeholder:text-zinc-600 outline-none px-1 py-2"
+                className="flex-1 bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 outline-none px-1 py-2"
               />
               <Button
                 size="sm"
-                className="bg-white text-black hover:bg-zinc-200"
+                className="bg-zinc-900 text-white hover:bg-zinc-800"
                 onClick={() => {
                   const el = document.getElementById('shop')
                   el?.scrollIntoView({ behavior: 'smooth' })
@@ -537,7 +536,7 @@ function Hero() {
               <a
                 key={l.label}
                 href={l.href}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950 px-4 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-600 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-700 hover:border-zinc-400 hover:text-zinc-900 transition-colors"
               >
                 {l.label}
                 <ChevronRight className="h-3 w-3" />
@@ -560,9 +559,9 @@ function Hero() {
             ].map((f) => (
               <div
                 key={f.label}
-                className="flex items-center gap-2 rounded-lg border border-zinc-900 bg-zinc-950/50 px-3 py-2.5 text-xs text-zinc-400"
+                className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-xs text-zinc-600"
               >
-                <f.icon className="h-4 w-4 text-zinc-300 shrink-0" />
+                <f.icon className="h-4 w-4 text-zinc-900 shrink-0" />
                 {f.label}
               </div>
             ))}
@@ -578,14 +577,14 @@ function MarqueeStrip() {
   const items = [
     'Digital Tools',
     'Physical Goods',
-    'AI & Apps',
+    'Premium Apps',
     'Instant delivery',
     'Secure checkout',
     'Canva Pro',
     'ChatGPT Plus',
     'CapCut Pro',
     'Design Assets',
-    'AI Prompts',
+    'Premium Templates',
     'The Hustlers',
     'Brand Setup',
     'Reseller Portal',
@@ -593,12 +592,12 @@ function MarqueeStrip() {
   ]
   const doubled = [...items, ...items]
   return (
-    <div className="border-y border-zinc-900 bg-zinc-950 overflow-hidden py-4">
+    <div className="border-y border-zinc-200 bg-zinc-50 overflow-hidden py-4">
       <div className="flex w-max animate-marquee gap-8">
         {doubled.map((item, i) => (
           <div key={i} className="flex items-center gap-3 text-sm">
-            <span className="text-zinc-500">{item}</span>
-            <span className="text-zinc-700">•</span>
+            <span className="text-zinc-400">{item}</span>
+            <span className="text-zinc-300">•</span>
           </div>
         ))}
       </div>
@@ -615,16 +614,16 @@ function Stats({
   loading: boolean
 }) {
   return (
-    <section id="about" className="py-20 lg:py-24 bg-black">
+    <section id="about" className="py-20 lg:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-3">
+          <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 mb-3">
             Our Journey
           </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900">
             Our Success
           </h2>
-          <p className="mt-4 max-w-2xl mx-auto text-zinc-400">
+          <p className="mt-4 max-w-2xl mx-auto text-zinc-500">
             From the beginning, we&apos;ve worked hard to bring valuable digital
             products, tools, and solutions to everyone. Our journey is filled
             with milestones that inspire us to aim higher every day.
@@ -636,7 +635,7 @@ function Stats({
             ? Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-32 rounded-2xl border border-zinc-900 bg-zinc-950 animate-pulse"
+                  className="h-32 rounded-2xl border border-zinc-200 bg-zinc-50 animate-pulse"
                 />
               ))
             : stats.map((s, i) => (
@@ -646,12 +645,12 @@ function Stats({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.1 }}
-                  className="card-hover rounded-2xl border border-zinc-900 bg-zinc-950 p-6 text-center"
+                  className="card-hover rounded-2xl border border-zinc-200 bg-white p-6 text-center"
                 >
-                  <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-900">
-                    <IconRenderer name={s.icon} className="h-5 w-5 text-white" />
+                  <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-100">
+                    <IconRenderer name={s.icon} className="h-5 w-5 text-zinc-900" />
                   </div>
-                  <div className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                  <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900">
                     <CountUp value={s.value} />
                     {s.suffix}
                   </div>
@@ -699,21 +698,21 @@ function Hustlers() {
     'New resources added monthly',
   ]
   return (
-    <section className="py-20 lg:py-24 bg-zinc-950/40 border-y border-zinc-900">
+    <section className="py-20 lg:py-24 bg-zinc-50/60 border-y border-zinc-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           {/* Left */}
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-3">
+            <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 mb-3">
               Monthly Membership
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900">
               The Hustlers
             </h2>
-            <p className="mt-2 text-xl text-zinc-300">
+            <p className="mt-2 text-xl text-zinc-700">
               Learn, Build, Network, Grow
             </p>
-            <p className="mt-4 text-zinc-400 max-w-md">
+            <p className="mt-4 text-zinc-500 max-w-md">
               Private Discord community, weekly live sessions with the founder,
               and 100+ member resources for freelancers, creators, and founders.
             </p>
@@ -722,9 +721,9 @@ function Hustlers() {
               {features.map((f) => (
                 <div
                   key={f.label}
-                  className="flex items-center gap-2 rounded-lg border border-zinc-900 bg-black px-3 py-2.5 text-sm text-zinc-300"
+                  className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-700"
                 >
-                  <f.icon className="h-4 w-4 text-white shrink-0" />
+                  <f.icon className="h-4 w-4 text-zinc-900 shrink-0" />
                   {f.label}
                 </div>
               ))}
@@ -732,7 +731,7 @@ function Hustlers() {
 
             <Button
               asChild
-              className="mt-6 bg-white text-black hover:bg-zinc-200"
+              className="mt-6 bg-zinc-900 text-white hover:bg-zinc-800"
             >
               <a href="#shop">
                 Explore The Hustlers
@@ -747,35 +746,35 @@ function Hustlers() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
-            className="rounded-2xl border border-zinc-800 bg-black p-6 sm:p-8 glow-white"
+            className="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 glow-dark shadow-sm"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-black font-extrabold">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 text-white font-extrabold">
                   M
                 </div>
-                <span className="font-bold">The Hustlers</span>
+                <span className="font-bold text-zinc-900">The Hustlers</span>
               </div>
-              <Badge className="bg-zinc-800 text-zinc-200 hover:bg-zinc-700 border-0">
+              <Badge className="bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-0">
                 Private Community
               </Badge>
             </div>
 
-            <p className="mt-4 text-sm text-zinc-400">
+            <p className="mt-4 text-sm text-zinc-500">
               Discord, live sessions, and resources
             </p>
 
             <div className="mt-4 flex items-end gap-2">
-              <span className="text-sm text-zinc-500 line-through">PKR 4,999</span>
-              <span className="text-4xl font-extrabold">PKR 2,999</span>
-              <span className="text-sm text-zinc-500 mb-1">/ month</span>
+              <span className="text-sm text-zinc-400 line-through">PKR 4,999</span>
+              <span className="text-4xl font-extrabold text-zinc-900">PKR 2,999</span>
+              <span className="text-sm text-zinc-400 mb-1">/ month</span>
             </div>
-            <p className="text-xs text-zinc-600 mt-1">Founding price</p>
+            <p className="text-xs text-zinc-400 mt-1">Founding price</p>
 
             <ul className="mt-5 space-y-2.5">
               {perks.map((p) => (
-                <li key={p} className="flex items-start gap-2 text-sm text-zinc-300">
-                  <Check className="h-4 w-4 mt-0.5 text-white shrink-0" />
+                <li key={p} className="flex items-start gap-2 text-sm text-zinc-700">
+                  <Check className="h-4 w-4 mt-0.5 text-zinc-900 shrink-0" />
                   {p}
                 </li>
               ))}
@@ -783,7 +782,7 @@ function Hustlers() {
 
             <Button
               asChild
-              className="mt-6 w-full bg-white text-black hover:bg-zinc-200"
+              className="mt-6 w-full bg-zinc-900 text-white hover:bg-zinc-800"
             >
               <a
                 href={waLink('Hello Mrsham, I want to join The Hustlers membership.')}
@@ -811,7 +810,7 @@ function FreebiesSection({
   loading: boolean
 }) {
   return (
-    <section id="freebies" className="py-20 lg:py-24 bg-black">
+    <section id="freebies" className="py-20 lg:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Free Downloads"
@@ -824,7 +823,7 @@ function FreebiesSection({
             ? Array.from({ length: 8 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-48 rounded-2xl border border-zinc-900 bg-zinc-950 animate-pulse"
+                  className="h-48 rounded-2xl border border-zinc-200 bg-zinc-50 animate-pulse"
                 />
               ))
             : products.map((p, i) => (
@@ -833,7 +832,7 @@ function FreebiesSection({
         </div>
 
         <div className="mt-8 text-center">
-          <Button variant="outline" className="border-zinc-800 bg-zinc-950 text-white hover:bg-zinc-900 hover:text-white">
+          <Button variant="outline" className="border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900">
             View all freebies
             <ArrowRight className="h-4 w-4 ml-1.5" />
           </Button>
@@ -858,28 +857,28 @@ function FreebieCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay }}
-      className="card-hover group relative rounded-2xl border border-zinc-900 bg-zinc-950 p-4 flex flex-col"
+      className="card-hover group relative rounded-2xl border border-zinc-200 bg-white p-4 flex flex-col"
     >
       <div className="absolute top-3 right-3">
-        <Badge className="bg-white text-black hover:bg-zinc-200 border-0 text-[10px] font-bold">
+        <Badge className="bg-zinc-900 text-white hover:bg-zinc-800 border-0 text-[10px] font-bold">
           FREE
         </Badge>
       </div>
-      <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-zinc-900 group-hover:bg-zinc-800 transition-colors">
-        <IconRenderer name={product.icon} className="h-8 w-8 text-white" />
+      <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-zinc-100 group-hover:bg-zinc-200 transition-colors">
+        <IconRenderer name={product.icon} className="h-8 w-8 text-zinc-900" />
       </div>
-      <h3 className="mt-3 text-sm font-semibold leading-snug line-clamp-2">
+      <h3 className="mt-3 text-sm font-semibold leading-snug line-clamp-2 text-zinc-900">
         {product.name}
       </h3>
       <div className="mt-auto pt-3 flex items-center justify-between">
-        <span className="text-xs text-zinc-600 line-through">
+        <span className="text-xs text-zinc-400 line-through">
           {convertPrice(product.oldPricePKR || 0, currency)}
         </span>
         <a
           href={waLink(`Hello Mrsham, I want to download the freebie: ${product.name}`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-medium text-white hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-medium text-zinc-900 hover:underline"
         >
           <Download className="h-3.5 w-3.5" />
           Get Free
@@ -900,7 +899,7 @@ function DigitalSection({
   loading: boolean
 }) {
   return (
-    <section id="shop" className="py-20 lg:py-24 bg-zinc-950/40 border-y border-zinc-900">
+    <section id="shop" className="py-20 lg:py-24 bg-zinc-50/60 border-y border-zinc-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Digital Assets"
@@ -913,7 +912,7 @@ function DigitalSection({
             ? Array.from({ length: 8 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-56 rounded-2xl border border-zinc-900 bg-zinc-950 animate-pulse"
+                  className="h-56 rounded-2xl border border-zinc-200 bg-white animate-pulse"
                 />
               ))
             : products.map((p, i) => (
@@ -922,7 +921,7 @@ function DigitalSection({
         </div>
 
         <div className="mt-8 text-center">
-          <Button variant="outline" className="border-zinc-800 bg-zinc-950 text-white hover:bg-zinc-900 hover:text-white">
+          <Button variant="outline" className="border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900">
             View all digital products
             <ArrowRight className="h-4 w-4 ml-1.5" />
           </Button>
@@ -948,7 +947,7 @@ function ProductCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay }}
-      className="card-hover group relative rounded-2xl border border-zinc-900 bg-zinc-950 p-4 flex flex-col"
+      className="card-hover group relative rounded-2xl border border-zinc-200 bg-white p-4 flex flex-col"
     >
       {product.tag && (
         <div className="absolute top-3 right-3">
@@ -957,18 +956,18 @@ function ProductCard({
               product.tag === 'SALE'
                 ? 'bg-red-600 text-white hover:bg-red-500'
                 : product.tag === 'FREE'
-                ? 'bg-white text-black hover:bg-zinc-200'
-                : 'bg-zinc-800 text-white hover:bg-zinc-700'
+                ? 'bg-zinc-900 text-white hover:bg-zinc-800'
+                : 'bg-zinc-100 text-zinc-900 hover:bg-zinc-200'
             }`}
           >
             {product.tag}
           </Badge>
         </div>
       )}
-      <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-zinc-900 group-hover:bg-zinc-800 transition-colors">
-        <IconRenderer name={product.icon} className="h-8 w-8 text-white" />
+      <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-zinc-100 group-hover:bg-zinc-200 transition-colors">
+        <IconRenderer name={product.icon} className="h-8 w-8 text-zinc-900" />
       </div>
-      <h3 className="mt-3 text-sm font-semibold leading-snug line-clamp-2 min-h-[2.5rem]">
+      <h3 className="mt-3 text-sm font-semibold leading-snug line-clamp-2 min-h-[2.5rem] text-zinc-900">
         {product.name}
       </h3>
 
@@ -979,26 +978,26 @@ function ProductCard({
               key={i}
               className={`h-3 w-3 ${
                 i < Math.round(product.rating)
-                  ? 'fill-white text-white'
-                  : 'text-zinc-700'
+                  ? 'fill-zinc-900 text-zinc-900'
+                  : 'text-zinc-300'
               }`}
             />
           ))}
         </div>
-        <span className="text-[10px] text-zinc-500">{product.rating}</span>
+        <span className="text-[10px] text-zinc-400">{product.rating}</span>
       </div>
 
       <div className="mt-auto pt-3">
         {product.badge && (
-          <div className="text-[10px] text-zinc-500 mb-1">{product.badge}</div>
+          <div className="text-[10px] text-zinc-400 mb-1">{product.badge}</div>
         )}
         <div className="flex items-center gap-2">
           {onSale && (
-            <span className="text-xs text-zinc-600 line-through">
+            <span className="text-xs text-zinc-400 line-through">
               {convertPrice(product.oldPricePKR!, currency)}
             </span>
           )}
-          <span className="text-lg font-extrabold">
+          <span className="text-lg font-extrabold text-zinc-900">
             {product.pricePKR === 0
               ? 'Free'
               : convertPrice(product.pricePKR, currency)}
@@ -1007,7 +1006,7 @@ function ProductCard({
         <Button
           asChild
           size="sm"
-          className="mt-3 w-full bg-white text-black hover:bg-zinc-200"
+          className="mt-3 w-full bg-zinc-900 text-white hover:bg-zinc-800"
         >
           <a
             href={waLink(`Hello Mrsham, I want to order: ${product.name}`)}
@@ -1034,7 +1033,7 @@ function PhysicalSection({
   loading: boolean
 }) {
   return (
-    <section className="py-20 lg:py-24 bg-black">
+    <section className="py-20 lg:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Tangible Tech"
@@ -1047,7 +1046,7 @@ function PhysicalSection({
             ? Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-56 rounded-2xl border border-zinc-900 bg-zinc-950 animate-pulse"
+                  className="h-56 rounded-2xl border border-zinc-200 bg-zinc-50 animate-pulse"
                 />
               ))
             : products.map((p, i) => (
@@ -1056,7 +1055,7 @@ function PhysicalSection({
         </div>
 
         <div className="mt-8 text-center">
-          <Button variant="outline" className="border-zinc-800 bg-zinc-950 text-white hover:bg-zinc-900 hover:text-white">
+          <Button variant="outline" className="border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900">
             View all physical products
             <ArrowRight className="h-4 w-4 ml-1.5" />
           </Button>
@@ -1103,18 +1102,18 @@ function ResellersPortal() {
   }
 
   return (
-    <section id="resellers" className="py-20 lg:py-24 bg-zinc-950/40 border-y border-zinc-900">
+    <section id="resellers" className="py-20 lg:py-24 bg-zinc-50/60 border-y border-zinc-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-10 items-start">
           {/* Left: info */}
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-3">
+            <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 mb-3">
               For Resellers
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900">
               Reseller Portal
             </h2>
-            <p className="mt-2 text-zinc-400">
+            <p className="mt-2 text-zinc-500">
               Enter your key to access wholesale catalog
             </p>
 
@@ -1138,27 +1137,27 @@ function ResellersPortal() {
               ].map((f) => (
                 <div
                   key={f.title}
-                  className="flex items-start gap-3 rounded-xl border border-zinc-900 bg-black p-4"
+                  className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-white p-4"
                 >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 shrink-0">
-                    <f.icon className="h-4 w-4 text-white" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-100 shrink-0">
+                    <f.icon className="h-4 w-4 text-zinc-900" />
                   </div>
                   <div>
-                    <div className="font-semibold text-sm">{f.title}</div>
-                    <div className="text-xs text-zinc-400 mt-0.5">{f.desc}</div>
+                    <div className="font-semibold text-sm text-zinc-900">{f.title}</div>
+                    <div className="text-xs text-zinc-500 mt-0.5">{f.desc}</div>
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button className="bg-white text-black hover:bg-zinc-200">
+              <Button className="bg-zinc-900 text-white hover:bg-zinc-800">
                 Enter Resellers Portal
               </Button>
               <Button
                 asChild
                 variant="outline"
-                className="border-zinc-800 bg-black text-white hover:bg-zinc-900 hover:text-white"
+                className="border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900"
               >
                 <a
                   href={waLink('Hello Mrsham, I want to become a reseller.')}
@@ -1173,35 +1172,35 @@ function ResellersPortal() {
           </div>
 
           {/* Right: access form */}
-          <div className="rounded-2xl border border-zinc-800 bg-black p-6 sm:p-8">
+          <div className="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-sm">
             <div className="flex items-center gap-2 mb-1">
-              <Lock className="h-4 w-4 text-white" />
-              <span className="text-sm font-semibold">Reseller Access</span>
+              <Lock className="h-4 w-4 text-zinc-900" />
+              <span className="text-sm font-semibold text-zinc-900">Reseller Access</span>
             </div>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-zinc-400">
               Preview: Wholesale catalog unlocks after access
             </p>
 
             <div className="mt-5">
-              <label className="text-xs text-zinc-400">Access Key</label>
+              <label className="text-xs text-zinc-500">Access Key</label>
               <div className="mt-1.5 flex gap-2">
                 <Input
                   value={key}
                   onChange={(e) => setKey(e.target.value)}
                   placeholder="MRSHAM-RESELLER-••••"
-                  className="bg-zinc-950 border-zinc-800 text-white placeholder:text-zinc-600 font-mono text-sm tracking-wide"
+                  className="bg-zinc-50 border-zinc-200 text-zinc-900 placeholder:text-zinc-400 font-mono text-sm tracking-wide"
                   onKeyDown={(e) => e.key === 'Enter' && submit()}
                 />
                 <Button
                   onClick={submit}
                   disabled={loading}
-                  className="bg-white text-black hover:bg-zinc-200 shrink-0"
+                  className="bg-zinc-900 text-white hover:bg-zinc-800 shrink-0"
                 >
                   {loading ? 'Checking...' : 'Unlock'}
                 </Button>
               </div>
-              <p className="mt-2 text-[11px] text-zinc-600">
-                Try: <code className="text-zinc-400">MRSHAM-RESELLER-2024</code>
+              <p className="mt-2 text-[11px] text-zinc-400">
+                Try: <code className="text-zinc-600">MRSHAM-RESELLER-2024</code>
               </p>
             </div>
 
@@ -1213,19 +1212,19 @@ function ResellersPortal() {
                   exit={{ opacity: 0, height: 0 }}
                   className="mt-5"
                 >
-                  <div className="text-xs uppercase tracking-wider text-zinc-500 mb-2">
+                  <div className="text-xs uppercase tracking-wider text-zinc-400 mb-2">
                     Wholesale Catalog
                   </div>
-                  <div className="rounded-xl border border-zinc-800 divide-y divide-zinc-900 overflow-hidden">
+                  <div className="rounded-xl border border-zinc-200 divide-y divide-zinc-100 overflow-hidden">
                     {catalog.map((c) => (
                       <div
                         key={c.name}
-                        className="flex items-center justify-between px-3 py-2.5 text-sm hover:bg-zinc-950"
+                        className="flex items-center justify-between px-3 py-2.5 text-sm hover:bg-zinc-50"
                       >
-                        <span className="text-zinc-200">{c.name}</span>
+                        <span className="text-zinc-800">{c.name}</span>
                         <div className="flex items-center gap-3">
-                          <span className="text-zinc-500 text-xs">MOQ {c.moq}</span>
-                          <span className="font-bold">
+                          <span className="text-zinc-400 text-xs">MOQ {c.moq}</span>
+                          <span className="font-bold text-zinc-900">
                             Rs {c.wholesalePKR.toLocaleString('en-PK')}
                           </span>
                         </div>
@@ -1234,7 +1233,7 @@ function ResellersPortal() {
                   </div>
                   <Button
                     asChild
-                    className="mt-3 w-full bg-white text-black hover:bg-zinc-200"
+                    className="mt-3 w-full bg-zinc-900 text-white hover:bg-zinc-800"
                   >
                     <a
                       href={waLink('Hello Mrsham, I want to place a wholesale order from the reseller catalog.')}
@@ -1268,9 +1267,9 @@ function Services() {
       desc: 'Learn in-demand skills with structured courses and weekly live sessions.',
     },
     {
-      icon: Bot,
-      title: 'AI & Automation',
-      desc: 'Integrate AI tools and automation into your workflow to scale faster.',
+      icon: TrendingUp,
+      title: 'Marketing & Growth',
+      desc: 'Strategic marketing plans and growth systems to scale your business faster.',
     },
     {
       icon: Palette,
@@ -1279,7 +1278,7 @@ function Services() {
     },
   ]
   return (
-    <section id="services" className="py-20 lg:py-24 bg-black">
+    <section id="services" className="py-20 lg:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="What We Offer"
@@ -1294,18 +1293,18 @@ function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="card-hover rounded-2xl border border-zinc-900 bg-zinc-950 p-6"
+              className="card-hover rounded-2xl border border-zinc-200 bg-white p-6"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-black">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-900 text-white">
                 <s.icon className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 font-bold">{s.title}</h3>
-              <p className="mt-1.5 text-sm text-zinc-400">{s.desc}</p>
+              <h3 className="mt-4 font-bold text-zinc-900">{s.title}</h3>
+              <p className="mt-1.5 text-sm text-zinc-500">{s.desc}</p>
               <a
                 href={waLink(`Hello Mrsham, I'm interested in your service: ${s.title}`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-white hover:underline"
+                className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-zinc-900 hover:underline"
               >
                 Learn more <ArrowRight className="h-3 w-3" />
               </a>
@@ -1335,22 +1334,22 @@ function Testimonials({
   const current = testimonials[idx]
 
   return (
-    <section className="py-20 lg:py-24 bg-zinc-950/40 border-y border-zinc-900">
+    <section className="py-20 lg:py-24 bg-zinc-50/60 border-y border-zinc-200">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-3">
+          <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 mb-3">
             Testimonials
           </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900">
             What Our Clients Say
           </h2>
         </div>
 
         {loading ? (
-          <div className="h-48 rounded-2xl border border-zinc-900 bg-zinc-950 animate-pulse" />
+          <div className="h-48 rounded-2xl border border-zinc-200 bg-white animate-pulse" />
         ) : current ? (
-          <div className="relative rounded-2xl border border-zinc-800 bg-black p-8 sm:p-10 text-center">
-            <Quote className="mx-auto h-8 w-8 text-zinc-700" />
+          <div className="relative rounded-2xl border border-zinc-200 bg-white p-8 sm:p-10 text-center shadow-sm">
+            <Quote className="mx-auto h-8 w-8 text-zinc-300" />
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
@@ -1359,17 +1358,17 @@ function Testimonials({
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.4 }}
               >
-                <p className="mt-4 text-zinc-200 text-base sm:text-lg leading-relaxed">
+                <p className="mt-4 text-zinc-700 text-base sm:text-lg leading-relaxed">
                   {current.message}
                 </p>
                 <div className="mt-6 flex items-center justify-center gap-1">
                   {Array.from({ length: current.rating }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-white text-white" />
+                    <Star key={i} className="h-4 w-4 fill-zinc-900 text-zinc-900" />
                   ))}
                 </div>
                 <div className="mt-4">
-                  <div className="font-bold">{current.name}</div>
-                  <div className="text-xs text-zinc-500">
+                  <div className="font-bold text-zinc-900">{current.name}</div>
+                  <div className="text-xs text-zinc-400">
                     {current.role}
                     {current.city ? `, ${current.city}` : ''}
                   </div>
@@ -1386,7 +1385,7 @@ function Testimonials({
                 key={i}
                 onClick={() => setIdx(i)}
                 className={`h-1.5 rounded-full transition-all ${
-                  i === idx ? 'w-8 bg-white' : 'w-1.5 bg-zinc-700'
+                  i === idx ? 'w-8 bg-zinc-900' : 'w-1.5 bg-zinc-300'
                 }`}
                 aria-label={`Go to testimonial ${i + 1}`}
               />
@@ -1403,16 +1402,16 @@ function FinalCTA() {
   const [email, setEmail] = useState('')
   const { toast } = useToast()
   return (
-    <section className="py-20 lg:py-24 bg-black">
+    <section className="py-20 lg:py-24 bg-white">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 p-8 sm:p-12 text-center">
+        <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 p-8 sm:p-12 text-center">
           <div className="absolute inset-0 hero-grid opacity-50" />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-white/5 blur-[100px] rounded-full" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-zinc-900/5 blur-[100px] rounded-full" />
           <div className="relative">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900">
               Ready to upgrade your brand?
             </h2>
-            <p className="mt-3 text-zinc-400 max-w-xl mx-auto">
+            <p className="mt-3 text-zinc-500 max-w-xl mx-auto">
               Join thousands of creators and resellers who trust Mrsham.com for
               digital tools, products, and growth services.
             </p>
@@ -1422,10 +1421,10 @@ function FinalCTA() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
-                className="bg-black border-zinc-800 text-white placeholder:text-zinc-600"
+                className="bg-white border-zinc-200 text-zinc-900 placeholder:text-zinc-400"
               />
               <Button
-                className="bg-white text-black hover:bg-zinc-200 shrink-0"
+                className="bg-zinc-900 text-white hover:bg-zinc-800 shrink-0"
                 onClick={() => {
                   if (!email.includes('@')) {
                     toast({ title: 'Please enter a valid email.', variant: 'destructive' })
@@ -1439,7 +1438,7 @@ function FinalCTA() {
                 Subscribe
               </Button>
             </div>
-            <p className="mt-3 text-xs text-zinc-600">
+            <p className="mt-3 text-xs text-zinc-400">
               No spam. Unsubscribe anytime.
             </p>
           </div>
@@ -1472,33 +1471,33 @@ function Footer({
     },
   ]
   return (
-    <footer id="contact" className="mt-auto bg-black border-t border-zinc-900">
+    <footer id="contact" className="mt-auto bg-white border-t border-zinc-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid gap-10 lg:grid-cols-5">
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-black font-extrabold">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 text-white font-extrabold">
                 M
               </div>
-              <span className="text-lg font-extrabold tracking-tight">
-                Mrsham<span className="text-zinc-500">.com</span>
+              <span className="text-lg font-extrabold tracking-tight text-zinc-900">
+                Mrsham<span className="text-zinc-400">.com</span>
               </span>
             </div>
-            <p className="mt-4 text-sm text-zinc-400 max-w-sm">
+            <p className="mt-4 text-sm text-zinc-500 max-w-sm">
               Digital tools, physical products, courses, setup and brand
               services to power your brand. Trusted by creators and resellers
               across Pakistan.
             </p>
             <div className="mt-5 flex items-center gap-2">
               {/* currency */}
-              <div className="flex items-center rounded-md border border-zinc-800 p-0.5 text-xs">
+              <div className="flex items-center rounded-md border border-zinc-200 p-0.5 text-xs">
                 <button
                   onClick={() => setCurrency('PKR')}
                   className={`px-2.5 py-1 rounded ${
                     currency === 'PKR'
-                      ? 'bg-white text-black font-semibold'
-                      : 'text-zinc-400 hover:text-white'
+                      ? 'bg-zinc-900 text-white font-semibold'
+                      : 'text-zinc-500 hover:text-zinc-900'
                   }`}
                 >
                   Rs PKR
@@ -1507,8 +1506,8 @@ function Footer({
                   onClick={() => setCurrency('USD')}
                   className={`px-2.5 py-1 rounded ${
                     currency === 'USD'
-                      ? 'bg-white text-black font-semibold'
-                      : 'text-zinc-400 hover:text-white'
+                      ? 'bg-zinc-900 text-white font-semibold'
+                      : 'text-zinc-500 hover:text-zinc-900'
                   }`}
                 >
                   $ USD
@@ -1519,7 +1518,7 @@ function Footer({
               href={waLink('Hello Mrsham, I have a question.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm text-zinc-300 hover:text-white"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm text-zinc-700 hover:text-zinc-900"
             >
               <MessageCircle className="h-4 w-4" />
               +92 331 5280821
@@ -1528,13 +1527,13 @@ function Footer({
 
           {cols.map((c) => (
             <div key={c.title}>
-              <h4 className="text-sm font-semibold text-white">{c.title}</h4>
+              <h4 className="text-sm font-semibold text-zinc-900">{c.title}</h4>
               <ul className="mt-4 space-y-2.5">
                 {c.links.map((l) => (
                   <li key={l}>
                     <a
                       href="#"
-                      className="text-sm text-zinc-400 hover:text-white transition-colors"
+                      className="text-sm text-zinc-500 hover:text-zinc-900 transition-colors"
                     >
                       {l}
                     </a>
@@ -1545,8 +1544,8 @@ function Footer({
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-zinc-500">
+        <div className="mt-12 pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-zinc-400">
             © {new Date().getFullYear()} Mrsham.com — All rights reserved.
           </p>
           <div className="flex items-center gap-3">
@@ -1554,7 +1553,7 @@ function Footer({
               <a
                 key={s}
                 href="#"
-                className="text-xs text-zinc-500 hover:text-white transition-colors"
+                className="text-xs text-zinc-400 hover:text-zinc-900 transition-colors"
               >
                 {s}
               </a>
@@ -1579,17 +1578,17 @@ function SectionHeader({
   return (
     <div className="flex items-end justify-between mb-8">
       <div>
-        <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-2">
+        <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 mb-2">
           {eyebrow}
         </p>
-        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">
           {title}
         </h2>
       </div>
       {actionLabel && (
         <a
           href="#"
-          className="hidden sm:inline-flex items-center gap-1 text-sm text-zinc-400 hover:text-white transition-colors"
+          className="hidden sm:inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-900 transition-colors"
         >
           {actionLabel}
           <ArrowRight className="h-3.5 w-3.5" />
