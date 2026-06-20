@@ -168,3 +168,23 @@ Stage Summary:
 - Anthropic-inspired editorial design preserved (serif headings, generous whitespace) in BOTH themes
 - Real-time search + tag filters on tools grid
 - 12 seeded tools, instant WhatsApp ordering flow
+
+---
+Task ID: c1
+Agent: Main Orchestrator
+Task: Remove AI-style icon (Sparkles) from website
+
+Work Log:
+- Searched page.tsx for AI-style icons: found `Sparkles` imported and added to iconMap, but NOT used by any seeded tool
+- Removed `Sparkles` from lucide-react import list
+- Removed `Sparkles` from iconMap object
+- Verified no remaining Sparkles references (grep clean)
+- Ran lint: clean (0 errors)
+- Verified with Agent Browser + VLM:
+  * Tool icons confirmed: palette (Canva), video (CapCut), shield (Nord VPN), TV (Netflix), music (Spotify), YouTube, pen (Adobe), globe (Surfshark), notebook (Notion), spellcheck (Grammarly), file (Microsoft 365), film (Prime Video)
+  * NO sparkle/magic/AI-style icon anywhere on the page
+  * No console/runtime errors
+
+Stage Summary:
+- All AI-style icons (Sparkles) fully removed from code
+- Every tool uses a relevant functional icon matching its purpose

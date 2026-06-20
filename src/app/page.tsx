@@ -34,7 +34,6 @@ import {
   FileText,
   Film,
   Package,
-  Sparkles,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -86,7 +85,6 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   FileText,
   Film,
   Package,
-  Sparkles,
 }
 function getIcon(name: string | null) {
   if (!name) return Package
