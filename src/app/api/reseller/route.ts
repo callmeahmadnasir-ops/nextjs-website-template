@@ -26,10 +26,11 @@ export async function POST(req: Request) {
         message: 'Access granted. Welcome to the wholesale catalog.',
         catalog: [
           { name: 'Canva Pro Lifetime', wholesalePKR: 290, moq: 5 },
-          { name: 'ChatGPT Plus (1 Month)', wholesalePKR: 1499, moq: 3 },
+          { name: 'CapCut Pro (1 Year)', wholesalePKR: 450, moq: 5 },
           { name: 'Nord VPN (1 Year)', wholesalePKR: 299, moq: 5 },
           { name: 'Nexora Air Buds', wholesalePKR: 1599, moq: 4 },
           { name: '20000mAh Power Bank', wholesalePKR: 2299, moq: 3 },
+          { name: 'Onyx Smartwatch', wholesalePKR: 1399, moq: 4 },
         ],
       })
     }

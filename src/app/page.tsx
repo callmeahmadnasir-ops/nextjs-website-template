@@ -1,42 +1,18 @@
 'use client'
 
-import { useState, useEffect, createElement } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Menu,
   X,
   Search,
-  ShoppingBag,
-  Sparkles,
-  ChevronRight,
-  Star,
   ShieldCheck,
   Zap,
   Truck,
   Headphones,
   Lock,
   MessageCircle,
-  Users,
-  Smile,
   Package,
-  Share2,
-  Bot,
-  Tv,
-  Zap as ZapIcon,
-  Briefcase,
-  Palette,
-  Code,
-  ShieldCheck as Shield,
-  Linkedin,
-  BatteryCharging,
-  Headphones as Headset,
-  Watch,
-  Video,
-  Youtube,
-  HardDrive,
-  MessageSquare,
-  Clapperboard,
-  Archive,
   ArrowRight,
   Check,
   TrendingUp,
@@ -44,7 +20,7 @@ import {
   MessagesSquare,
   GraduationCap,
   Network,
-  Download,
+  Star,
   Quote,
   Send,
 } from 'lucide-react'
@@ -54,24 +30,9 @@ import { Badge } from '@/components/ui/badge'
 import { useToast } from '@/hooks/use-toast'
 import {
   type Currency,
-  convertPrice,
 } from '@/lib/currency'
 
 // ---------- Types ----------
-type Product = {
-  id: string
-  name: string
-  slug: string
-  description: string | null
-  category: string
-  pricePKR: number
-  oldPricePKR: number | null
-  icon: string | null
-  tag: string | null
-  badge: string | null
-  rating: number
-}
-
 type Testimonial = {
   id: string
   name: string
@@ -79,56 +40,6 @@ type Testimonial = {
   city: string | null
   message: string
   rating: number
-}
-
-type Stat = {
-  id: string
-  label: string
-  value: number
-  suffix: string | null
-  icon: string | null
-}
-
-// ---------- Icon map ----------
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Bot,
-  Tv,
-  Zap: ZapIcon,
-  Briefcase,
-  Palette,
-  Code,
-  ShieldCheck: Shield,
-  Linkedin,
-  BatteryCharging,
-  Headphones: Headset,
-  Watch,
-  Video,
-  Youtube,
-  HardDrive,
-  MessageSquare,
-  Clapperboard,
-  Archive,
-  Sparkles,
-  Users,
-  Smile,
-  Package,
-  Share2,
-}
-
-function getIcon(name: string | null) {
-  if (!name) return Package
-  return iconMap[name] ?? Package
-}
-
-// Wrapper component (declared outside render to satisfy static-components rule)
-function IconRenderer({
-  name,
-  className,
-}: {
-  name: string | null
-  className?: string
-}) {
-  return createElement(getIcon(name), { className })
 }
 
 // ---------- WhatsApp number ----------
@@ -141,28 +52,15 @@ export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
-  const [freebies, setFreebies] = useState<Product[]>([])
-  const [digital, setDigital] = useState<Product[]>([])
-  const [physical, setPhysical] = useState<Product[]>([])
   const [testimonials, setTestimonials] = useState<Testimonial[]>([])
-  const [stats, setStats] = useState<Stat[]>([])
   const [loading, setLoading] = useState(true)
 
-  // ---- Fetch data ----
+  // ---- Fetch testimonials ----
   useEffect(() => {
     async function load() {
       try {
-        const [pRes, tRes, sRes] = await Promise.all([
-          fetch('/api/products'),
-          fetch('/api/testimonials'),
-          fetch('/api/stats'),
-        ])
-        const pData = await pRes.json()
-        setFreebies(pData.freebies || [])
-        setDigital(pData.digital || [])
-        setPhysical(pData.physical || [])
+        const tRes = await fetch('/api/testimonials')
         setTestimonials(await tRes.json())
-        setStats(await sRes.json())
       } catch (e) {
         console.error(e)
       } finally {
@@ -181,11 +79,8 @@ export default function Home() {
 
   const navItems = [
     { label: 'Home', href: '#home' },
-    { label: 'Shop', href: '#shop' },
-    { label: 'Services', href: '#services' },
-    { label: 'Freebies', href: '#freebies' },
-    { label: 'About', href: '#about' },
-    { label: 'Blog', href: '#blog' },
+    { label: 'Membership', href: '#membership' },
+    { label: 'Resellers', href: '#resellers' },
     { label: 'Contact', href: '#contact' },
   ]
 
@@ -211,38 +106,11 @@ export default function Home() {
         {/* ===== Marquee strip ===== */}
         <MarqueeStrip />
 
-        {/* ===== Stats / Journey ===== */}
-        <Stats stats={stats} loading={loading} />
-
-        {/* ===== The Hustlers membership ===== */}
+        {/* ===== Membership ===== */}
         <Hustlers />
-
-        {/* ===== Freebies ===== */}
-        <FreebiesSection
-          products={freebies}
-          currency={currency}
-          loading={loading}
-        />
-
-        {/* ===== Digital Products ===== */}
-        <DigitalSection
-          products={digital}
-          currency={currency}
-          loading={loading}
-        />
-
-        {/* ===== Physical Products ===== */}
-        <PhysicalSection
-          products={physical}
-          currency={currency}
-          loading={loading}
-        />
 
         {/* ===== Resellers Portal ===== */}
         <ResellersPortal />
-
-        {/* ===== Services ===== */}
-        <Services />
 
         {/* ===== Testimonials ===== */}
         <Testimonials testimonials={testimonials} loading={loading} />
@@ -489,7 +357,7 @@ function Hero() {
             className="mt-6 max-w-2xl text-base sm:text-lg text-zinc-500"
           >
             Digital tools, physical products, courses, setup and brand
-            services to power your brand — all in one place at Mrsham.com.
+            services to power your brand, all in one place at Mrsham.com.
           </motion.p>
 
           {/* Search bar */}
@@ -511,11 +379,11 @@ function Hero() {
                 size="sm"
                 className="bg-zinc-900 text-white hover:bg-zinc-800"
                 onClick={() => {
-                  const el = document.getElementById('shop')
+                  const el = document.getElementById('membership')
                   el?.scrollIntoView({ behavior: 'smooth' })
                 }}
               >
-                Browse Shop
+                Explore
               </Button>
             </div>
           </motion.div>
@@ -528,10 +396,10 @@ function Hero() {
             className="mt-8 flex flex-wrap items-center justify-center gap-3"
           >
             {[
-              { label: 'Build Your Brand', href: '#services' },
+              { label: 'Build Your Brand', href: '#membership' },
               { label: 'Reseller Program', href: '#resellers' },
-              { label: 'Freebies', href: '#freebies' },
-              { label: 'Live Store', href: '#shop' },
+              { label: 'Membership', href: '#membership' },
+              { label: 'Contact Us', href: '#contact' },
             ].map((l) => (
               <a
                 key={l.label}
@@ -539,7 +407,7 @@ function Hero() {
                 className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-700 hover:border-zinc-400 hover:text-zinc-900 transition-colors"
               >
                 {l.label}
-                <ChevronRight className="h-3 w-3" />
+                <ArrowRight className="h-3 w-3" />
               </a>
             ))}
           </motion.div>
@@ -581,14 +449,13 @@ function MarqueeStrip() {
     'Instant delivery',
     'Secure checkout',
     'Canva Pro',
-    'ChatGPT Plus',
     'CapCut Pro',
     'Design Assets',
     'Premium Templates',
     'The Hustlers',
     'Brand Setup',
     'Reseller Portal',
-    'Free Resources',
+    'Growth Resources',
   ]
   const doubled = [...items, ...items]
   return (
@@ -605,92 +472,16 @@ function MarqueeStrip() {
   )
 }
 
-// ===================== STATS =====================
-function Stats({
-  stats,
-  loading,
-}: {
-  stats: Stat[]
-  loading: boolean
-}) {
-  return (
-    <section id="about" className="py-20 lg:py-24 bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 mb-3">
-            Our Journey
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900">
-            Our Success
-          </h2>
-          <p className="mt-4 max-w-2xl mx-auto text-zinc-500">
-            From the beginning, we&apos;ve worked hard to bring valuable digital
-            products, tools, and solutions to everyone. Our journey is filled
-            with milestones that inspire us to aim higher every day.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {loading
-            ? Array.from({ length: 4 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-32 rounded-2xl border border-zinc-200 bg-zinc-50 animate-pulse"
-                />
-              ))
-            : stats.map((s, i) => (
-                <motion.div
-                  key={s.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.1 }}
-                  className="card-hover rounded-2xl border border-zinc-200 bg-white p-6 text-center"
-                >
-                  <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-100">
-                    <IconRenderer name={s.icon} className="h-5 w-5 text-zinc-900" />
-                  </div>
-                  <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900">
-                    <CountUp value={s.value} />
-                    {s.suffix}
-                  </div>
-                  <div className="mt-1 text-sm text-zinc-500">{s.label}</div>
-                </motion.div>
-              ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function CountUp({ value }: { value: number }) {
-  const [n, setN] = useState(0)
-  useEffect(() => {
-    let raf = 0
-    const start = performance.now()
-    const dur = 1400
-    const tick = (now: number) => {
-      const p = Math.min((now - start) / dur, 1)
-      const eased = 1 - Math.pow(1 - p, 3)
-      setN(Math.round(value * eased))
-      if (p < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [value])
-  return <>{n.toLocaleString('en-PK')}</>
-}
-
-// ===================== HUSTLERS =====================
+// ===================== HUSTLERS (Membership) =====================
 function Hustlers() {
   const features = [
-    { icon: MessagesSquare, label: 'Discord Community' },
+    { icon: MessagesSquare, label: 'Private Community' },
     { icon: GraduationCap, label: 'Weekly Sessions' },
     { icon: Package, label: '100+ Resources' },
     { icon: Network, label: 'Networking' },
   ]
   const perks = [
-    'Private Discord access',
+    'Private community access',
     'Weekly session with the founder',
     '100+ asset packs and templates',
     'Networking and collaboration channels',
@@ -698,7 +489,7 @@ function Hustlers() {
     'New resources added monthly',
   ]
   return (
-    <section className="py-20 lg:py-24 bg-zinc-50/60 border-y border-zinc-200">
+    <section id="membership" className="py-20 lg:py-24 bg-zinc-50/60 border-y border-zinc-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           {/* Left */}
@@ -713,7 +504,7 @@ function Hustlers() {
               Learn, Build, Network, Grow
             </p>
             <p className="mt-4 text-zinc-500 max-w-md">
-              Private Discord community, weekly live sessions with the founder,
+              Private community, weekly live sessions with the founder,
               and 100+ member resources for freelancers, creators, and founders.
             </p>
 
@@ -733,7 +524,7 @@ function Hustlers() {
               asChild
               className="mt-6 bg-zinc-900 text-white hover:bg-zinc-800"
             >
-              <a href="#shop">
+              <a href="#contact">
                 Explore The Hustlers
                 <ArrowRight className="h-4 w-4 ml-1.5" />
               </a>
@@ -761,7 +552,7 @@ function Hustlers() {
             </div>
 
             <p className="mt-4 text-sm text-zinc-500">
-              Discord, live sessions, and resources
+              Community, live sessions, and resources
             </p>
 
             <div className="mt-4 flex items-end gap-2">
@@ -793,272 +584,6 @@ function Hustlers() {
               </a>
             </Button>
           </motion.div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-// ===================== FREEBIES =====================
-function FreebiesSection({
-  products,
-  currency,
-  loading,
-}: {
-  products: Product[]
-  currency: Currency
-  loading: boolean
-}) {
-  return (
-    <section id="freebies" className="py-20 lg:py-24 bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Free Downloads"
-          title="Freebies"
-          actionLabel="View All"
-        />
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {loading
-            ? Array.from({ length: 8 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-48 rounded-2xl border border-zinc-200 bg-zinc-50 animate-pulse"
-                />
-              ))
-            : products.map((p, i) => (
-                <FreebieCard key={p.id} product={p} currency={currency} delay={i * 0.05} />
-              ))}
-        </div>
-
-        <div className="mt-8 text-center">
-          <Button variant="outline" className="border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900">
-            View all freebies
-            <ArrowRight className="h-4 w-4 ml-1.5" />
-          </Button>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function FreebieCard({
-  product,
-  currency,
-  delay,
-}: {
-  product: Product
-  currency: Currency
-  delay: number
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay }}
-      className="card-hover group relative rounded-2xl border border-zinc-200 bg-white p-4 flex flex-col"
-    >
-      <div className="absolute top-3 right-3">
-        <Badge className="bg-zinc-900 text-white hover:bg-zinc-800 border-0 text-[10px] font-bold">
-          FREE
-        </Badge>
-      </div>
-      <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-zinc-100 group-hover:bg-zinc-200 transition-colors">
-        <IconRenderer name={product.icon} className="h-8 w-8 text-zinc-900" />
-      </div>
-      <h3 className="mt-3 text-sm font-semibold leading-snug line-clamp-2 text-zinc-900">
-        {product.name}
-      </h3>
-      <div className="mt-auto pt-3 flex items-center justify-between">
-        <span className="text-xs text-zinc-400 line-through">
-          {convertPrice(product.oldPricePKR || 0, currency)}
-        </span>
-        <a
-          href={waLink(`Hello Mrsham, I want to download the freebie: ${product.name}`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-medium text-zinc-900 hover:underline"
-        >
-          <Download className="h-3.5 w-3.5" />
-          Get Free
-        </a>
-      </div>
-    </motion.div>
-  )
-}
-
-// ===================== DIGITAL =====================
-function DigitalSection({
-  products,
-  currency,
-  loading,
-}: {
-  products: Product[]
-  currency: Currency
-  loading: boolean
-}) {
-  return (
-    <section id="shop" className="py-20 lg:py-24 bg-zinc-50/60 border-y border-zinc-200">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Digital Assets"
-          title="Digital Products"
-          actionLabel="View All"
-        />
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {loading
-            ? Array.from({ length: 8 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-56 rounded-2xl border border-zinc-200 bg-white animate-pulse"
-                />
-              ))
-            : products.map((p, i) => (
-                <ProductCard key={p.id} product={p} currency={currency} delay={i * 0.05} />
-              ))}
-        </div>
-
-        <div className="mt-8 text-center">
-          <Button variant="outline" className="border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900">
-            View all digital products
-            <ArrowRight className="h-4 w-4 ml-1.5" />
-          </Button>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function ProductCard({
-  product,
-  currency,
-  delay,
-}: {
-  product: Product
-  currency: Currency
-  delay: number
-}) {
-  const onSale = product.oldPricePKR && product.oldPricePKR > product.pricePKR
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay }}
-      className="card-hover group relative rounded-2xl border border-zinc-200 bg-white p-4 flex flex-col"
-    >
-      {product.tag && (
-        <div className="absolute top-3 right-3">
-          <Badge
-            className={`border-0 text-[10px] font-bold ${
-              product.tag === 'SALE'
-                ? 'bg-red-600 text-white hover:bg-red-500'
-                : product.tag === 'FREE'
-                ? 'bg-zinc-900 text-white hover:bg-zinc-800'
-                : 'bg-zinc-100 text-zinc-900 hover:bg-zinc-200'
-            }`}
-          >
-            {product.tag}
-          </Badge>
-        </div>
-      )}
-      <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-zinc-100 group-hover:bg-zinc-200 transition-colors">
-        <IconRenderer name={product.icon} className="h-8 w-8 text-zinc-900" />
-      </div>
-      <h3 className="mt-3 text-sm font-semibold leading-snug line-clamp-2 min-h-[2.5rem] text-zinc-900">
-        {product.name}
-      </h3>
-
-      <div className="mt-1.5 flex items-center gap-1">
-        <div className="flex">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star
-              key={i}
-              className={`h-3 w-3 ${
-                i < Math.round(product.rating)
-                  ? 'fill-zinc-900 text-zinc-900'
-                  : 'text-zinc-300'
-              }`}
-            />
-          ))}
-        </div>
-        <span className="text-[10px] text-zinc-400">{product.rating}</span>
-      </div>
-
-      <div className="mt-auto pt-3">
-        {product.badge && (
-          <div className="text-[10px] text-zinc-400 mb-1">{product.badge}</div>
-        )}
-        <div className="flex items-center gap-2">
-          {onSale && (
-            <span className="text-xs text-zinc-400 line-through">
-              {convertPrice(product.oldPricePKR!, currency)}
-            </span>
-          )}
-          <span className="text-lg font-extrabold text-zinc-900">
-            {product.pricePKR === 0
-              ? 'Free'
-              : convertPrice(product.pricePKR, currency)}
-          </span>
-        </div>
-        <Button
-          asChild
-          size="sm"
-          className="mt-3 w-full bg-zinc-900 text-white hover:bg-zinc-800"
-        >
-          <a
-            href={waLink(`Hello Mrsham, I want to order: ${product.name}`)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <ShoppingBag className="h-3.5 w-3.5 mr-1.5" />
-            Order Now
-          </a>
-        </Button>
-      </div>
-    </motion.div>
-  )
-}
-
-// ===================== PHYSICAL =====================
-function PhysicalSection({
-  products,
-  currency,
-  loading,
-}: {
-  products: Product[]
-  currency: Currency
-  loading: boolean
-}) {
-  return (
-    <section className="py-20 lg:py-24 bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Tangible Tech"
-          title="Physical Products"
-          actionLabel="View All"
-        />
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {loading
-            ? Array.from({ length: 4 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-56 rounded-2xl border border-zinc-200 bg-zinc-50 animate-pulse"
-                />
-              ))
-            : products.map((p, i) => (
-                <ProductCard key={p.id} product={p} currency={currency} delay={i * 0.05} />
-              ))}
-        </div>
-
-        <div className="mt-8 text-center">
-          <Button variant="outline" className="border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900">
-            View all physical products
-            <ArrowRight className="h-4 w-4 ml-1.5" />
-          </Button>
         </div>
       </div>
     </section>
@@ -1102,7 +627,7 @@ function ResellersPortal() {
   }
 
   return (
-    <section id="resellers" className="py-20 lg:py-24 bg-zinc-50/60 border-y border-zinc-200">
+    <section id="resellers" className="py-20 lg:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-10 items-start">
           {/* Left: info */}
@@ -1253,69 +778,6 @@ function ResellersPortal() {
   )
 }
 
-// ===================== SERVICES =====================
-function Services() {
-  const services = [
-    {
-      icon: Sparkles,
-      title: 'Brand Setup',
-      desc: 'Complete brand identity, logo, and digital presence setup for new businesses.',
-    },
-    {
-      icon: GraduationCap,
-      title: 'Courses & Training',
-      desc: 'Learn in-demand skills with structured courses and weekly live sessions.',
-    },
-    {
-      icon: TrendingUp,
-      title: 'Marketing & Growth',
-      desc: 'Strategic marketing plans and growth systems to scale your business faster.',
-    },
-    {
-      icon: Palette,
-      title: 'Design Assets',
-      desc: 'Premium templates, mockups, and creative assets for every project.',
-    },
-  ]
-  return (
-    <section id="services" className="py-20 lg:py-24 bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="What We Offer"
-          title="Services"
-          actionLabel="Explore All"
-        />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {services.map((s, i) => (
-            <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="card-hover rounded-2xl border border-zinc-200 bg-white p-6"
-            >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-900 text-white">
-                <s.icon className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 font-bold text-zinc-900">{s.title}</h3>
-              <p className="mt-1.5 text-sm text-zinc-500">{s.desc}</p>
-              <a
-                href={waLink(`Hello Mrsham, I'm interested in your service: ${s.title}`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-zinc-900 hover:underline"
-              >
-                Learn more <ArrowRight className="h-3 w-3" />
-              </a>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 // ===================== TESTIMONIALS =====================
 function Testimonials({
   testimonials,
@@ -1458,12 +920,12 @@ function Footer({
 }) {
   const cols = [
     {
-      title: 'Shop',
-      links: ['Digital Products', 'Physical Products', 'Freebies', 'The Hustlers', 'Reseller Portal'],
+      title: 'Explore',
+      links: ['Membership', 'Reseller Portal', 'The Hustlers', 'Brand Setup', 'Growth Resources'],
     },
     {
       title: 'Company',
-      links: ['About Us', 'Blog', 'Contact', 'Careers', 'Press Kit'],
+      links: ['About Us', 'Contact', 'Careers', 'Press Kit', 'Partners'],
     },
     {
       title: 'Support',
@@ -1549,7 +1011,7 @@ function Footer({
             © {new Date().getFullYear()} Mrsham.com — All rights reserved.
           </p>
           <div className="flex items-center gap-3">
-            {['Instagram', 'YouTube', 'TikTok', 'Discord'].map((s) => (
+            {['Instagram', 'YouTube', 'TikTok'].map((s) => (
               <a
                 key={s}
                 href="#"
@@ -1562,38 +1024,5 @@ function Footer({
         </div>
       </div>
     </footer>
-  )
-}
-
-// ===================== SHARED =====================
-function SectionHeader({
-  eyebrow,
-  title,
-  actionLabel,
-}: {
-  eyebrow: string
-  title: string
-  actionLabel?: string
-}) {
-  return (
-    <div className="flex items-end justify-between mb-8">
-      <div>
-        <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 mb-2">
-          {eyebrow}
-        </p>
-        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">
-          {title}
-        </h2>
-      </div>
-      {actionLabel && (
-        <a
-          href="#"
-          className="hidden sm:inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-900 transition-colors"
-        >
-          {actionLabel}
-          <ArrowRight className="h-3.5 w-3.5" />
-        </a>
-      )}
-    </div>
   )
 }
