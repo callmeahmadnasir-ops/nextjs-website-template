@@ -951,20 +951,22 @@ function Footer({
                 </button>
               </div>
             </div>
-            <a
-              href={waLink('Hello Mrsham, I have a question.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-1.5 text-sm opacity-70 hover:opacity-100 transition-opacity"
-            >
-              {PHONE_DISPLAY}
-            </a>
-            <a
-              href={`mailto:${EMAIL}`}
-              className="mt-2 inline-flex items-center gap-1.5 text-sm opacity-70 hover:opacity-100 transition-opacity"
-            >
-              {EMAIL}
-            </a>
+            <div className="mt-5 flex flex-col gap-2">
+              <a
+                href={waLink('Hello Mrsham, I have a question.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-sm opacity-70 hover:opacity-100 transition-opacity"
+              >
+                {PHONE_DISPLAY}
+              </a>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="flex items-center gap-1.5 text-sm opacity-70 hover:opacity-100 transition-opacity"
+              >
+                {EMAIL}
+              </a>
+            </div>
           </div>
 
           {cols.map((c) => (

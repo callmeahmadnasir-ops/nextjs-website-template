@@ -209,3 +209,18 @@ Stage Summary:
 - Contact info fully updated across the site
 - All WhatsApp order buttons now route to new number +92 347 0190568
 - Email Contact@mrsham.com added to footer with mailto link
+
+---
+Task ID: c3
+Agent: Main Orchestrator
+Task: Fix phone + email layout — show on separate lines, not together
+
+Work Log:
+- Issue: phone and email were both `inline-flex` so they rendered on the same line side by side
+- Fix: wrapped both links in a `flex flex-col gap-2` container; changed each link from `inline-flex` to `flex` (block-level)
+- Result: phone number on its own line, email on the next line below it
+- Ran lint: clean
+- Verified with Agent Browser + VLM: confirmed phone and email now on SEPARATE lines in footer brand column
+
+Stage Summary:
+- Footer contact info now displays phone (+92 347 0190568) and email (Contact@mrsham.com) stacked vertically on separate lines
